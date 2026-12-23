@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search.learn</title>
+  <meta name="description" content="Search a topic and see the mainstream account, the alternative theories, and the psychology behind both.">
+  <meta name="theme-color" content="#14181a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Search<span>.</span>learn</h1>
+      <p>Two versions of the story, and the psychology under both.</p>
+    </header>
+
+    <form id="form" role="search">
+      <label class="sr" for="query">Topic</label>
+      <input id="query" type="search" maxlength="200" placeholder="Search any topic" autocomplete="off" enterkeyhint="search" required>
+      <button id="go" type="submit">Search</button>
+    </form>
+
+    <div id="examples" class="examples">
+      <button type="button">Moon landing</button>
+      <button type="button">Lost city of Atlantis</button>
+      <button type="button">Who wrote Shakespeare's plays</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div id="results" hidden>
+      <div class="switch" role="group" aria-label="Choose a side">
+        <button type="button" data-side="mainstream" aria-pressed="true">Mainstream</button>
+        <button type="button" data-side="alternative" aria-pressed="false">Alternative</button>
+      </div>
+
+      <div class="sides" id="sides" data-show="mainstream">
+        <section class="side mainstream" aria-labelledby="h-main">
+          <h2 id="h-main">Mainstream</h2>
+          <p id="main-summary"></p>
+          <h3>Sources</h3>
+          <ul id="main-sources"></ul>
+        </section>
+        <section class="side alternative" aria-labelledby="h-alt">
+          <h2 id="h-alt">Alternative <small>Unverified theories</small></h2>
+          <p id="alt-summary"></p>
+          <div id="evidence-box"><h3>How it holds up</h3><p id="evidence"></p></div>
+          <h3>Sources</h3>
+          <ul id="alt-sources"></ul>
+        </section>
+      </div>
+
+      <section class="lens" aria-labelledby="h-lens">
+        <h2 id="h-lens">Psychological lens</h2>
+        <p id="analysis"></p>
+        <div id="concepts"></div>
+      </section>
+    </div>
+
+    <footer>Summaries are written by AI from web search results and can be wrong. Open the sources to check. Searches are sent to outside search and AI services, so leave out private details.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
