@@ -1,6 +1,3 @@
-// Paste your Cloudflare Worker address between the quotes.
-const WORKER_URL = "";
-
 const $ = (id) => document.getElementById(id);
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -75,20 +72,19 @@ function render(data) {
   }));
   showSide("mainstream");
   $("results").hidden = false;
-  setStatus(`Results for “${data.query}”`);
+  setStatus("Results for “" + data.query + "”");
 }
 
 async function search(query) {
   $("results").hidden = true;
   const saved = readCache(query);
   if (saved) return render(saved);
-  if (!WORKER_URL) return setStatus("Search isn't connected yet. Add your Worker address at the top of app.js.", true);
 
   $("go").disabled = true;
   $("examples").hidden = true;
   setStatus("Searching both sides. This can take up to a minute.");
   try {
-    const res = await fetch(WORKER_URL, {
+    const res = await fetch("/api", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query }),

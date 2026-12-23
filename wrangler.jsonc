@@ -1,0 +1,14 @@
+{
+  "name": "search-learn",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public" },
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1301", "simple": { "limit": 6, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}
